@@ -1,0 +1,31 @@
+name: Verify tracker data
+
+on:
+  pull_request:
+    paths: ["_data/**", "ai-for-hedge-funds.md"]
+
+jobs:
+  rules:
+    # README rules on every row the PR adds or changes: dates, types, amounts, names, duplicates.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python scripts/verify_data.py --changed origin/${{ github.base_ref }}
+
+  sources:
+    # Opens each new row's link and asks Claude whether the page says what the row says.
+    # Advisory only: posts a table in the job summary, never fails the build. Skipped without the secret.
+    runs-on: ubuntu-latest
+    if: ${{ vars.CHECK_SOURCES == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install anthropic requests beautifulsoup4
+      - run: python scripts/check_sources.py origin/${{ github.base_ref }} >> "$GITHUB_STEP_SUMMARY"
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
