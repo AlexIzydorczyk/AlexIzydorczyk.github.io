@@ -1,0 +1,16 @@
+name: Verify tracker data
+
+on:
+  pull_request:
+    paths: ["_data/**", "ai-for-hedge-funds.md"]
+
+jobs:
+  rules:
+    # README rules on every row the PR adds or changes: dates, types, amounts, names, duplicates.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python scripts/verify_data.py --changed origin/${{ github.base_ref }}
