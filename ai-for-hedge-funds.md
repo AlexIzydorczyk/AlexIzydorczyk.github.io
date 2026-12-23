@@ -71,7 +71,7 @@ legend:
   # Firms not listed here still appear in the filter, under "Other".
   founder_firms:
     - group: Hedge funds & trading firms
-      firms: [AQR, Balyasny, Baupost, Brevan Howard, Bridgewater, Citadel, Citadel Securities, Coatue, D. E. Shaw, Davidson Kempner, DRW, Duquesne Capital, Elliott, Farallon, Five Rings, Hudson River Trading, Jane Street, Jump Trading, King Street, Lone Pine, Man Group, Marshall Wace, Maverick, Millennium, Optiver, Pershing Square, Point72, Renaissance Technologies, Schonfeld, Silver Point Capital, Soros Fund Management, Susquehanna, Third Point, Tiger Global, Tower Research, Tudor, Two Sigma, Viking Global, WorldQuant]
+      firms: [AQR, Balyasny, Baupost, Brevan Howard, Bridgewater, Citadel, Citadel Securities, Coatue, D. E. Shaw, Davidson Kempner, DRW, Duquesne Capital, Elliott, Farallon, Five Rings, Hudson River Trading, Jane Street, Jump Trading, King Street, Lone Pine, Man Group, Marshall Wace, Maverick, Millennium, Optiver, Pershing Square, Point72, Renaissance Technologies, Schonfeld, Silver Point Capital, Soros Fund Management, Susquehanna, Third Point, Tiger Global, Tower Research, Tudor, Two Sigma, Viking Global, Walleye, WorldQuant]
     - group: Banks & investment firms
       firms: [Andreessen Horowitz, Apollo, Bain Capital, Bank of America, Barclays, BlackRock, Blackstone, Capital Group, Carlyle, Centerview, Citi, Credit Suisse, Deutsche Bank, Evercore, Goldman Sachs, Insight Partners, J.P. Morgan, KKR, Lazard, Merrill Lynch, Moelis, Morgan Stanley, PIMCO, PJT, Qatalyst, Sequoia Capital, SoftBank Vision Fund, TPG, UBS, Warburg Pincus]
     - group: Tech companies
